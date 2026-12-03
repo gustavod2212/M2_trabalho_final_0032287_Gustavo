@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "111435121393",
+    "project_id": "chronos-app-e9194",
+    "storage_bucket": "chronos-app-e9194.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:111435121393:android:966ce6483ac793c289df50",
+        "android_client_info": {
+          "package_name": "com.chronos.app.chronos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBskXxertj6U6akk6Z-F2mw6CUj1mdJ7mw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
