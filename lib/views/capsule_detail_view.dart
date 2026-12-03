@@ -1,13 +1,18 @@
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../viewmodels/capsule_viewmodel.dart';
+import '../widgets/capsule_image.dart';
 import 'create_capsule_view.dart';
 
 class CapsuleDetailView extends StatelessWidget {
   final String capsuleId;
 
-  const CapsuleDetailView({super.key, required this.capsuleId});
+  const CapsuleDetailView({
+    super.key,
+    required this.capsuleId,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,14 +27,20 @@ class CapsuleDetailView extends StatelessWidget {
         if (capsule == null) {
           return Scaffold(
             appBar: AppBar(title: const Text('Cápsula')),
-            body: const Center(child: Text('Cápsula não encontrada.')),
+            body: const Center(
+              child: Text('Cápsula não encontrada.'),
+            ),
           );
         }
 
         final unlocked = capsule.isUnlocked;
+        final hasImage = capsule.imagePath != null &&
+            capsule.imagePath!.isNotEmpty;
 
         return Scaffold(
-          appBar: AppBar(title: const Text('Sua memória')),
+          appBar: AppBar(
+            title: const Text('Sua memória'),
+          ),
           body: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: Column(
@@ -37,7 +48,9 @@ class CapsuleDetailView extends StatelessWidget {
               children: [
                 Center(
                   child: Icon(
-                    unlocked ? Icons.mark_email_read : Icons.lock_clock,
+                    unlocked
+                        ? Icons.mark_email_read
+                        : Icons.lock_clock,
                     size: 85,
                     color: const Color(0xFFD6B46A),
                   ),
@@ -88,6 +101,19 @@ class CapsuleDetailView extends StatelessWidget {
                   style: const TextStyle(color: Colors.white54),
                 ),
 
+                if (hasImage) ...[
+                  const SizedBox(height: 25),
+
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: CapsuleImage(
+                      imagePath: capsule.imagePath!,
+                      height: 230,
+                      width: double.infinity,
+                    ),
+                  ),
+                ],
+
                 const SizedBox(height: 30),
 
                 Container(
@@ -96,7 +122,9 @@ class CapsuleDetailView extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: const Color(0xFF1A1F2D),
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: const Color(0x55D6B46A)),
+                    border: Border.all(
+                      color: const Color(0x55D6B46A),
+                    ),
                   ),
                   child: unlocked
                       ? Text(
@@ -130,14 +158,15 @@ class CapsuleDetailView extends StatelessWidget {
 
                 const SizedBox(height: 30),
 
-                // BOTÃO DE EDITAR CÁPSULA
                 if (!unlocked)
                   ElevatedButton.icon(
                     onPressed: () async {
                       await Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => CreateCapsuleView(capsule: capsule),
+                          builder: (_) => CreateCapsuleView(
+                            capsule: capsule,
+                          ),
                         ),
                       );
                     },
@@ -147,11 +176,13 @@ class CapsuleDetailView extends StatelessWidget {
 
                 const SizedBox(height: 16),
 
-                // BOTÃO DE EXCLUIR CÁPSULA
                 OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Colors.redAccent,
-                    minimumSize: const Size(double.infinity, 50),
+                    minimumSize: const Size(
+                      double.infinity,
+                      50,
+                    ),
                   ),
                   onPressed: () async {
                     final confirmed = await showDialog<bool>(
@@ -175,7 +206,9 @@ class CapsuleDetailView extends StatelessWidget {
                             },
                             child: const Text(
                               'Excluir',
-                              style: TextStyle(color: Colors.redAccent),
+                              style: TextStyle(
+                                color: Colors.redAccent,
+                              ),
                             ),
                           ),
                         ],
@@ -183,9 +216,9 @@ class CapsuleDetailView extends StatelessWidget {
                     );
 
                     if (confirmed == true && context.mounted) {
-                      await context.read<CapsuleViewModel>().deleteCapsule(
-                        capsule.id,
-                      );
+                      await context
+                          .read<CapsuleViewModel>()
+                          .deleteCapsule(capsule.id);
 
                       if (context.mounted) {
                         Navigator.pop(context);
